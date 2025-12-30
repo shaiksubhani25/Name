@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Detail</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+
+    <!-- Page-specific CSS -->
+    <style>
+        .job-detail-container {
+            width: 70%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .job-detail-image {
+            width: 40%;
+            text-align: center;
+        }
+
+        .job-detail-image img {
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .job-detail-content {
+            width: 60%;
+        }
+
+        .job-detail-content h2 {
+            margin-top: 0;
+        }
+
+        .job-detail-content p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .apply-btn {
+            margin-top: 15px;
+            padding: 10px 16px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="job-detail-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="job-detail-image">
+        <!-- ✅ FIXED IMAGE TAG -->
+        <img src="{% static 'jobs/images/apply_credit.jpg' %}" alt="Job Image">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="job-detail-content">
+        <h2>{{ job.title }}</h2>
+
+        <p><strong>Company:</strong> {{ job.company_name }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+        <p><strong>Salary:</strong> ₹ {{ job.salary }}</p>
+        <p><strong>Experience:</strong> {{ job.experience_required }} years</p>
+
+        <p>{{ job.description }}</p>
+
+        <a href="{% url 'apply_job' job.id %}">
+            <button class="apply-btn">Apply Now</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Detail</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .detail-row {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .detail-row strong {
+            width: 120px;
+            display: inline-block;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: white;
+        }
+
+        .applied { background: #3498db; }
+        .reviewed { background: #f39c12; }
+        .shortlisted { background: #2ecc71; }
+        .rejected { background: #e74c3c; }
+
+        .cover-letter {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+
+        .resume-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 16px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            margin-left: 10px;
+            padding: 10px 16px;
+            background: #7f8c8d;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Application Detail</h2>
+
+    <div class="detail-row">
+        <strong>Job:</strong> {{ application.job.title }}
+    </div>
+
+    <div class="detail-row">
+        <strong>User:</strong> {{ application.user.username }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Status:</strong>
+        <span class="status {{ application.status }}">
+            {{ application.get_status_display }}
+        </span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Cover Letter:</strong>
+        <div class="cover-letter">
+            {{ application.cover_letter|default:"No cover letter provided." }}
+        </div>
+    </div>
+
+    <a href="{{ application.resume.url }}" class="resume-btn" target="_blank">
+        Download Resume
+    </a>
+
+    <a href="{% url 'my_applications' %}" class="back-btn">
+        ← Back
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Listings</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f8; }
+        .container { width: 80%; margin: auto; }
+        .job { background:#fff; padding:15px; margin:15px 0; border-radius:6px; }
+        .search-box select,
+        .search-box input {
+            padding: 8px;
+            margin-right: 8px;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Available Jobs</h2>
+
+    <!-- 🔍 SEARCH + FILTER FORM -->
+    <form method="get" class="search-box">
+
+        <!-- Job Title -->
+        <select name="title">
+            <option value="">All Job Titles</option>
+            <option value="Python" {% if request.GET.title == "Python" %}selected{% endif %}>Python Developer</option>
+            <option value="Java" {% if request.GET.title == "Java" %}selected{% endif %}>Java Developer</option>
+            <option value="Full Stack" {% if request.GET.title == "Full Stack" %}selected{% endif %}>Full Stack Developer</option>
+            <option value="Data Analyst" {% if request.GET.title == "Data Analyst" %}selected{% endif %}>Data Analyst</option>
+            <option value="Testing" {% if request.GET.title == "Testing" %}selected{% endif %}>Software Tester</option>
+        </select>
+
+        <!-- Location -->
+        <select name="location">
+            <option value="">All Locations</option>
+            <option value="Hyderabad" {% if request.GET.location == "Hyderabad" %}selected{% endif %}>Hyderabad</option>
+            <option value="Bengaluru" {% if request.GET.location == "Bengaluru" %}selected{% endif %}>Bengaluru</option>
+            <option value="Chennai" {% if request.GET.location == "Chennai" %}selected{% endif %}>Chennai</option>
+            <option value="Pune" {% if request.GET.location == "Pune" %}selected{% endif %}>Pune</option>
+            <option value="Mumbai" {% if request.GET.location == "Mumbai" %}selected{% endif %}>Mumbai</option>
+        </select>
+
+        <!-- Experience -->
+        <select name="experience">
+            <option value="">All Experience</option>
+            <option value="0" {% if request.GET.experience == "0" %}selected{% endif %}>Fresher</option>
+            <option value="1-3" {% if request.GET.experience == "1-3" %}selected{% endif %}>1–3 Years</option>
+            <option value="3-5" {% if request.GET.experience == "3-5" %}selected{% endif %}>3–5 Years</option>
+            <option value="5-10" {% if request.GET.experience == "5-10" %}selected{% endif %}>5–10 Years</option>
+            <option value="10+" {% if request.GET.experience == "10+" %}selected{% endif %}>10+ Years</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    <!-- 📄 JOB LIST -->
+    {% for job in page_obj %}
+        <div class="job">
+            <h3>
+                <a href="{% url 'job_detail' job.id %}">
+                    {{ job.title }} - {{ job.company_name }}
+                </a>
+            </h3>
+            <p>
+                📍 {{ job.location }} |
+                🎓 {{ job.experience_required }} years |
+                💼 {{ job.job_type }}
+            </p>
+            <p><strong>₹ {{ job.salary }}</strong></p>
+        </div>
+    {% empty %}
+        <p><strong>No jobs found</strong></p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

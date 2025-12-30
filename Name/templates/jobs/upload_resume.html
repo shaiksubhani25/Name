@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume</title>
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+    <style>
+        /* ===== Upload Resume Page ===== */
+.upload-container {
+    width: 55%;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    display: flex;
+    gap: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.upload-image {
+    width: 40%;
+    text-align: center;
+}
+
+.upload-image img {
+    width: 100%;
+    max-width: 240px;
+}
+
+.upload-form {
+    width: 60%;
+}
+
+.upload-form h2 {
+    margin-top: 0;
+}
+
+.upload-form input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+.upload-btn {
+    padding: 10px 16px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="upload-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="upload-image">
+        <img src="{% static 'jobs/images/upload_resume.png' %}" alt="Upload Resume">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="upload-form">
+        <h2>Upload Your Resume</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label><strong>Select Resume (PDF/DOC)</strong></label>
+            <input type="file" name="resume" required>
+
+            <button type="submit" class="upload-btn">Upload Resume</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ company.name }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .company-detail-container {
+            width: 70%;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .company-logo {
+            width: 35%;
+            text-align: center;
+        }
+
+        .company-logo img {
+            width: 100%;
+            max-width: 220px;
+            object-fit: contain;
+        }
+
+        .company-info {
+            width: 65%;
+        }
+
+        .company-info h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .company-info p {
+            margin: 6px 0;
+            color: #555;
+        }
+
+        .company-info a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .skills {
+            margin-top: 10px;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 5px 10px;
+            margin: 4px 4px 0 0;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 14px;
+            background: #2ecc71;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="company-detail-container">
+
+    <!-- LEFT LOGO -->
+    <div class="company-logo">
+        {% if company.logo %}
+            <img src="{{ company.logo.url }}" alt="{{ company.name }}">
+        {% else %}
+            <img src="{% static 'company/images/company_default.png' %}" alt="Company">
+        {% endif %}
+    </div>
+
+    <!-- RIGHT INFO -->
+    <div class="company-info">
+        <h2>{{ company.name }}</h2>
+
+        <p><strong>Location:</strong> {{ company.location }}</p>
+
+        {% if company.website %}
+            <p>
+                <strong>Website:</strong>
+                <a href="{{ company.website }}" target="_blank">
+                    {{ company.website }}
+                </a>
+            </p>
+        {% endif %}
+
+        <div class="skills">
+            <strong>Skills:</strong><br>
+
+            {% for skill in company.skills.all %}
+                <span class="skill-badge">{{ skill }}</span>
+            {% empty %}
+                <p>No skills listed</p>
+            {% endfor %}
+        </div>
+
+        {% if company.description %}
+            <p><strong>About:</strong> {{ company.description }}</p>
+        {% endif %}
+
+        <a href="{% url 'company_list' %}" class="back-btn">
+            ← Back to Companies
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

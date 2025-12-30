@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .application-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .application-item {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .job-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #222;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #fff;
+        }
+
+        .applied { background: #3498db; }
+        .reviewed { background: #f39c12; }
+        .shortlisted { background: #2ecc71; }
+        .rejected { background: #e74c3c; }
+
+        .view-btn {
+            text-decoration: none;
+            background: #333;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .view-btn:hover {
+            background: #000;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>My Applications</h2>
+
+    {% if applications %}
+        <ul class="application-list">
+            {% for app in applications %}
+                <li class="application-item">
+                    <span class="job-title">{{ app.job.title }}</span>
+
+                    <span class="status {{ app.status }}">
+                        {{ app.status|capfirst }}
+                    </span>
+
+                    <a href="{% url 'application_detail' app.id %}" class="view-btn">
+                        View
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">No applications yet</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

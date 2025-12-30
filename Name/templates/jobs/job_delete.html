@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Job</title>
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+    <style>
+        /* ===== Delete Job Page ===== */
+.delete-container {
+    width: 55%;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    display: flex;
+    gap: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.delete-image {
+    width: 40%;
+    text-align: center;
+}
+
+.delete-image img {
+    width: 100%;
+    max-width: 240px;
+}
+
+.delete-content {
+    width: 60%;
+}
+
+.delete-content h2 {
+    margin-top: 0;
+    color: #e74c3c;
+}
+
+.delete-content p {
+    color: #555;
+    margin: 10px 0;
+}
+
+.delete-btn {
+    padding: 10px 16px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    padding: 10px 16px;
+    background: #7f8c8d;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="delete-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="delete-image">
+        <img src="{% static 'jobs/images/delete_job.png' %}" alt="Delete Job">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="delete-content">
+        <h2>Delete Job</h2>
+
+        <p>
+            Are you sure you want to delete the job  
+            <strong>"{{ job.title }}"</strong>?
+        </p>
+
+        <p>This action cannot be undone.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="delete-btn">Yes, Delete</button>
+            <a href="{% url 'job_detail' job.id %}" class="cancel-btn">Cancel</a>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

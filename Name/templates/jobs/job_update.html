@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Job</title>
+    <link rel="stylesheet" href="{% static 'jobs/css/style.css' %}">
+</head>
+<body>
+
+<div class="update-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="update-image">
+        <img src="{% static 'jobs/images/update_job.png' %}" alt="Update Job">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="update-form">
+        <h2>Update Job</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="update-btn">Update Job</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

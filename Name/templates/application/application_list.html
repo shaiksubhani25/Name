@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 70%;
+            margin: 50px auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .application-card {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .application-info {
+            color: #333;
+        }
+
+        .application-info strong {
+            font-size: 16px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .applied { background: #3498db; color: white; }
+        .reviewed { background: #f39c12; color: white; }
+        .shortlisted { background: #2ecc71; color: white; }
+        .rejected { background: #e74c3c; color: white; }
+
+        .view-btn {
+            padding: 8px 14px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .empty-text {
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>My Applications</h2>
+
+    {% for app in applications %}
+        <div class="application-card">
+
+            <div class="application-info">
+                <strong>{{ app.job.title }}</strong><br>
+                <span class="status {{ app.status }}">
+                    {{ app.get_status_display }}
+                </span><br>
+                <small>Applied on: {{ app.applied_at|date:"d M Y" }}</small>
+            </div>
+
+            <a href="{% url 'application_detail' app.id %}" class="view-btn">
+                View
+            </a>
+
+        </div>
+    {% empty %}
+        <p class="empty-text">No applications found</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

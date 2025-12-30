@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Job</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .apply-container {
+            width: 60%;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .apply-image {
+            width: 40%;
+            text-align: center;
+        }
+
+        .apply-image img {
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .apply-form {
+            width: 60%;
+        }
+
+        .apply-form h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .apply-form form input,
+        .apply-form form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        .apply-btn {
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="apply-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="apply-image">
+        <img src="{% static 'applications/images/apply_job.png' %}" alt="Apply Job">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="apply-form">
+        <h2>Apply for {{ job.title }}</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="apply-btn">Apply</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

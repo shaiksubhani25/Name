@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Company</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .company-container {
+            width: 65%;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .company-image {
+            width: 40%;
+            text-align: center;
+        }
+
+        .company-image img {
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .company-form {
+            width: 60%;
+        }
+
+        .company-form h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .company-form form input,
+        .company-form form select,
+        .company-form form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        .save-btn {
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="company-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="company-image">
+        <img src="{% static 'company/images/create_company.png' %}" alt="Create Company">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="company-form">
+        <h2>Create Company</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="save-btn">Save Company</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

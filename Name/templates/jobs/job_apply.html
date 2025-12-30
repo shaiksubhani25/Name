@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Job</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+        }
+        .apply-container {
+            width: 60%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .apply-image {
+            width: 40%;
+            text-align: center;
+        }
+        .apply-image img {
+            width: 100%;
+            max-width: 250px;
+        }
+        .apply-form {
+            width: 60%;
+        }
+        button {
+            padding: 10px 15px;
+            background: #2ecc71;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="apply-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="apply-image">
+        <img src="{% static 'jobs/images/apply_form.png' %}" alt="Apply Job">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="apply-form">
+        <h2>Apply for this Job</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Apply</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

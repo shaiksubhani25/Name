@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .register-container {
+            width: 70%;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* LEFT IMAGE */
+        .register-image {
+            width: 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-image img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* RIGHT FORM */
+        .register-form {
+            width: 55%;
+        }
+
+        .register-form h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* LABEL FIX */
+        .register-form label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* INPUT FIX */
+        .register-form input,
+        .register-form select,
+        .register-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+
+        /* TEXTAREA SIZE */
+        .register-form textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .register-btn {
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .login-link {
+            margin-top: 12px;
+            display: block;
+            text-align: center;
+        }
+
+        /* SOCIAL LOGIN */
+        .social-login {
+            margin-top: 20px;
+        }
+
+        .social-login p {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .google-btn,
+        .facebook-btn {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .google-btn {
+            background: #db4437;
+        }
+
+        .facebook-btn {
+            background: #1877f2;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .register-container {
+                flex-direction: column;
+                width: 90%;
+            }
+
+            .register-image,
+            .register-form {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="register-image">
+        <img src="{% static 'accounts/register.jpg' %}" alt="Register">
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="register-form">
+        <h2>Register</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- USER FIELDS -->
+            <label>Username</label>
+            {{ form.username }}
+
+            <label>Email</label>
+            {{ form.email }}
+
+            <label>Password</label>
+            {{ form.password }}
+
+            <!-- PROFILE FIELDS -->
+            <label>Phone</label>
+            {{ form.phone }}
+
+            <label>Date of Birth</label>
+            {{ form.date_of_birth }}
+
+            <!-- <label>Address</label>
+            {{ form.address }}
+
+            <label>Skills</label>
+            {{ form.skills }} -->
+
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+
+        <a href="{% url 'login' %}" class="login-link">
+            Already have an account? Login
+        </a>
+
+        <!-- SOCIAL LOGIN -->
+        <div class="social-login">
+            <p>Or sign up with</p>
+            <a href="#" class="google-btn">Continue with Google</a>
+            <a href="#" class="facebook-btn">Continue with Facebook</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

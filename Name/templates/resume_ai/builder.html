@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Optimizer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        form {
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        textarea {
+            min-height: 140px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .result {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .score {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .keywords {
+            margin-top: 10px;
+        }
+
+        .keyword {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 10px;
+            margin: 5px 5px 0 0;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🤖 AI Resume Optimizer</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Resume Form -->
+        <label>Resume Content</label>
+        {{ resume_form.content }}
+
+        <!-- Job Description Form -->
+        <label>Job Description</label>
+        {{ job_form.description }}
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    {% if score %}
+        <div class="result">
+            <div class="score">
+                ATS Score: {{ score }}%
+            </div>
+
+            <div class="keywords">
+                <strong>Matched Keywords:</strong><br>
+                {% for key in keywords %}
+                    <span class="keyword">{{ key }}</span>
+                {% endfor %}
+            </div>
+
+            <p class="note">
+                💡 Tip: Add missing keywords from the job description to improve your ATS score.
+            </p>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

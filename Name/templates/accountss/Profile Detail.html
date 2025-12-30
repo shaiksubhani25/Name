@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f8; }
+        .card {
+            width: 60%;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        img {
+            max-width: 150px;
+            border-radius: 50%;
+        }
+        a {
+            background: #007bff;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>{{ profile.user.username }}'s Profile</h2>
+
+    {% if profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}">
+    {% endif %}
+
+    <p><strong>Email:</strong> {{ profile.user.email }}</p>
+    <p><strong>Phone:</strong> {{ profile.phone }}</p>
+    <p><strong>Date of Birth:</strong> {{ profile.date_of_birth }}</p>
+    <p><strong>Address:</strong> {{ profile.address }}</p>
+    <p><strong>Bio:</strong> {{ profile.bio }}</p>
+
+    {% if profile.resume %}
+        <p>
+            <a href="{{ profile.resume.url }}" target="_blank">
+                Download Resume
+            </a>
+        </p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'profile_update' %}">Edit Profile</a>
+</div>
+
+</body>
+</html>
